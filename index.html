@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SecurePass - Professional cybersecurity password strength analyzer and cryptographically secure password generator. Zero server storage, 100% private in-browser analysis.">
+  <meta name="theme-color" content="#0a0e17">
+  <title>SecurePass – Password Security Tool & Strength Analyzer</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="cyber-theme">
+
+  <!-- Background Animated Cyber Mesh -->
+  <div class="cyber-grid-bg" aria-hidden="true"></div>
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+  <div class="ambient-glow glow-3" aria-hidden="true"></div>
+
+  <!-- Header & Navigation -->
+  <header class="site-header" id="header">
+    <div class="container header-container">
+      <a href="#hero" class="brand-logo" aria-label="SecurePass Home">
+        <div class="logo-shield">
+          <i data-lucide="shield-check" class="logo-icon"></i>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Secure<span class="accent-text">Pass</span></span>
+          <span class="brand-badge">PRO SEC</span>
+        </div>
+      </a>
+
+      <!-- Privacy Trust Banner Pill -->
+      <div class="security-status-pill" title="Passcodes are processed exclusively inside your local browser memory.">
+        <span class="status-dot"></span>
+        <span class="status-label">Client-Side Only</span>
+        <span class="status-sub">Zero Transmission</span>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="main-nav" id="mainNav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="#analyzer" class="nav-link active"><i data-lucide="gauge"></i> Analyzer</a></li>
+          <li><a href="#generator" class="nav-link"><i data-lucide="key-round"></i> Generator</a></li>
+          <li><a href="#detailed-analysis" class="nav-link"><i data-lucide="binary"></i> Threat Matrix</a></li>
+          <li><a href="#security-tips" class="nav-link"><i data-lucide="shield-alert"></i> Best Practices</a></li>
+          <li><a href="#privacy" class="nav-link"><i data-lucide="lock"></i> Privacy</a></li>
+        </ul>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle mobile menu" aria-expanded="false">
+        <i data-lucide="menu" id="menuOpenIcon"></i>
+        <i data-lucide="x" id="menuCloseIcon" class="hidden"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-container">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <i data-lucide="cpu" class="badge-icon"></i>
+            <span>Military-Grade Client Cryptography & Entropy Modeling</span>
+          </div>
+          <h1 class="hero-title">
+            Check Your Password.<br>
+            <span class="gradient-text">Protect Your Digital Life.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Evaluate your password resilience against state-of-the-art GPU hash clusters, dictionary brute-forcing, and credential-stuffing exploits. Completely private, mathematically rigorous, and 100% computed inside your browser.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#analyzer" class="btn btn-primary btn-glow">
+              <i data-lucide="shield"></i> Analyze Password
+            </a>
+            <a href="#generator" class="btn btn-secondary">
+              <i data-lucide="sparkles"></i> Generate Password
+            </a>
+          </div>
+
+          <div class="hero-trust-metrics">
+            <div class="trust-item">
+              <i data-lucide="zap" class="trust-icon text-cyan"></i>
+              <div>
+                <strong>Web Crypto CSPRNG</strong>
+                <span>Hardware Entropy</span>
+              </div>
+            </div>
+            <div class="trust-item">
+              <i data-lucide="database-zap" class="trust-icon text-green"></i>
+              <div>
+                <strong>Zero Telemetry</strong>
+                <span>Zero Server Logs</span>
+              </div>
+            </div>
+            <div class="trust-item">
+              <i data-lucide="flame" class="trust-icon text-purple"></i>
+              <div>
+                <strong>100B Hashes/Sec</strong>
+                <span>Rig Threat Modeling</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Password Strength Analyzer -->
+    <section class="section analyzer-section" id="analyzer">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag"><i data-lucide="scan"></i> Core Inspector</div>
+          <h2 class="section-title">Real-Time Password Strength Analyzer</h2>
+          <p class="section-desc">Type or paste any password to dissect its algorithmic complexity, character distribution, and resistance to modern brute-force hardware.</p>
+        </div>
+
+        <div class="card glass-card analyzer-card">
+          <!-- Password Input Bar -->
+          <div class="input-wrapper-master">
+            <label for="passwordInput" class="input-label">
+              <span>Enter Password to Evaluate</span>
+              <span class="input-security-notice"><i data-lucide="eye-off"></i> Never saved or transmitted</span>
+            </label>
+
+            <div class="password-input-group">
+              <div class="input-icon-slot">
+                <i data-lucide="lock" class="input-icon"></i>
+              </div>
+              <input 
+                type="password" 
+                id="passwordInput" 
+                class="password-field" 
+                placeholder="Type or paste a password (e.g., Tr0ub4dor&3 or passphrase)..."
+                autocomplete="off"
+                spellcheck="false"
+                autocapitalize="off"
+              >
+              
+              <div class="input-actions">
+                <button type="button" id="clearInputBtn" class="action-btn" title="Clear input" aria-label="Clear password input">
+                  <i data-lucide="circle-x"></i>
+                </button>
+                <button type="button" id="togglePasswordBtn" class="action-btn" title="Show or hide password" aria-label="Toggle password visibility">
+                  <i data-lucide="eye" id="eyeIcon"></i>
+                </button>
+                <button type="button" id="copyAnalyzerBtn" class="action-btn" title="Copy to clipboard" aria-label="Copy password">
+                  <i data-lucide="copy"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Quick Testing Samples -->
+            <div class="sample-passwords-bar">
+              <span class="sample-label">Try Samples:</span>
+              <button type="button" class="sample-btn" data-sample="password123">Weak: password123</button>
+              <button type="button" class="sample-btn" data-sample="P@ssw0rd2024!">Leetspeak: P@ssw0rd2024!</button>
+              <button type="button" class="sample-btn" data-sample="qwerty987654">Sequence: qwerty987654</button>
+              <button type="button" class="sample-btn" data-sample="K9#mQ2$vL8!wP5*z">Strong: K9#mQ2$vL8!wP5*z</button>
+              <button type="button" class="sample-btn" data-sample="radiant-comet-valley-beacon42">Passphrase: 4-word Diceware</button>
+            </div>
+          </div>
+
+          <!-- Strength Indicator HUD -->
+          <div class="strength-hud">
+            <div class="hud-top-row">
+              <div class="strength-status-box">
+                <span class="hud-label">Strength Level:</span>
+                <span id="strengthLevelText" class="strength-level-tag level-empty">Awaiting Input</span>
+              </div>
+              <div class="score-box">
+                <span class="hud-label">Security Score:</span>
+                <span id="scoreValue" class="score-number">0</span><span class="score-max">/100</span>
+              </div>
+            </div>
+
+            <!-- Multi-segment Animated Progress Bar -->
+            <div class="strength-bar-container" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+              <div class="strength-bar-segment" data-segment="1"></div>
+              <div class="strength-bar-segment" data-segment="2"></div>
+              <div class="strength-bar-segment" data-segment="3"></div>
+              <div class="strength-bar-segment" data-segment="4"></div>
+              <div class="strength-bar-segment" data-segment="5"></div>
+            </div>
+
+            <!-- Metrics Summary Grid -->
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <div class="metric-icon"><i data-lucide="ruler"></i></div>
+                <div class="metric-data">
+                  <span class="metric-val" id="metricLength">0</span>
+                  <span class="metric-title">Length</span>
+                </div>
+              </div>
+
+              <div class="metric-card">
+                <div class="metric-icon text-cyan"><i data-lucide="zap"></i></div>
+                <div class="metric-data">
+                  <span class="metric-val" id="metricEntropy">0 <small>bits</small></span>
+                  <span class="metric-title">
+                    Entropy 
+                    <span class="info-tooltip-btn" data-tooltip="Information entropy measures the unpredictability and resistance against algorithmic brute-forcing in bits."><i data-lucide="help-circle"></i></span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="metric-card">
+                <div class="metric-icon text-purple"><i data-lucide="layers"></i></div>
+                <div class="metric-data">
+                  <span class="metric-val" id="metricPoolSize">0</span>
+                  <span class="metric-title">
+                    Char Pool (R)
+                    <span class="info-tooltip-btn" data-tooltip="The combined size of all active character classes (lowercase, uppercase, numbers, symbols)."><i data-lucide="help-circle"></i></span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="metric-card">
+                <div class="metric-icon text-green"><i data-lucide="clock"></i></div>
+                <div class="metric-data">
+                  <span class="metric-val highlight" id="metricCrackTime">Instant</span>
+                  <span class="metric-title">
+                    GPU Crack Time
+                    <span class="info-tooltip-btn" data-tooltip="Estimated time required by an 8x modern GPU cluster executing 100 billion offline hash calculations per second."><i data-lucide="help-circle"></i></span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Detailed Security Analysis & Threat Matrix -->
+    <section class="section analysis-matrix-section" id="detailed-analysis">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag"><i data-lucide="terminal"></i> Deep Inspection</div>
+          <h2 class="section-title">Detailed Security Matrix & Threat Modeling</h2>
+          <p class="section-desc">Explore how your password performs across different computational attack environments and inspect each security requirement.</p>
+        </div>
+
+        <div class="analysis-grid">
+          <!-- Left Column: Security Checklist -->
+          <div class="card glass-card checklist-card">
+            <div class="card-header-styled">
+              <div class="header-icon"><i data-lucide="check-check"></i></div>
+              <div>
+                <h3 class="card-title">Security Checklist</h3>
+                <p class="card-subtitle">Real-time validation against industry security standards</p>
+              </div>
+            </div>
+
+            <ul class="security-checklist" id="securityChecklist">
+              <li class="check-item pending" id="chk-length-min">
+                <div class="check-icon"><i data-lucide="circle-dashed"></i></div>
+                <div class="check-text">
+                  <strong>Minimum 8 Characters</strong>
+                  <span>Base threshold for standard web accounts</span>
+                </div>
+                <span class="check-status-badge">Pending</span>
+              </li>
+
+              <li class="check-item pending" id="chk-length-good">
+                <div class="check-icon"><i data-lucide="circle-dashed"></i></div>
+                <div class="check-text">
+                  <strong>Recommended 12–16+ Characters</strong>
+                  <span>Exponentially multiplies computational resistance</span>
+                </div>
+                <span class="check-status-badge">Pending</span>
+              </li>
+
+              <li class="check-item pending" id="chk-lowercase">
+                <div class="check-icon"><i data-lucide="circle-dashed"></i></div>
+                <div class="check-text">
+                  <strong>Lowercase Letters (a-z)</strong>
+                  <span>Expands baseline pool by 26 characters</span>
+                </div>
+                <span class="check-status-badge">Pending</span>
+              </li>
+
+              <li class="check-item pending" id="chk-uppercase">
+                <div class="check-icon"><i data-lucide="circle-dashed"></i></div>
+                <div class="check-text">
+                  <strong>Uppercase Letters (A-Z)</strong>
+                  <span>Adds case variation (+26 combinations)</span>
+                </div>
+                <span class="check-status-badge">Pending</span>
+              </li>
+
+              <li class="check-item pending" id="chk-numbers">
+                <div class="check-icon"><i data-lucide="circle-dashed"></i></div>
+                <div class="check-text">
+                  <strong>Numbers (0-9)</strong>
+                  <span>Provides numerical variance (+10 characters)</span>
+                </div>
+                <span class="check-status-badge">Pending</span>
+              </li>
+
+              <li class="check-item pending" id="chk-symbols">
+                <div class="check-icon"><i data-lucide="circle-dashed"></i></div>
+                <div class="check-text">
+                  <strong>Special Symbols (!@#$%^&*)</strong>
+                  <span>Drastically elevates cryptographic entropy (+33 symbols)</span>
+                </div>
+                <span class="check-status-badge">Pending</span>
+              </li>
+
+              <li class="check-item pending" id="chk-no-sequences">
+                <div class="check-icon"><i data-lucide="circle-dashed"></i></div>
+                <div class="check-text">
+                  <strong>No Sequential Patterns</strong>
+                  <span>Free of sequential runs like '1234', 'abcd', or 'qwerty'</span>
+                </div>
+                <span class="check-status-badge">Pending</span>
+              </li>
+
+              <li class="check-item pending" id="chk-no-repeats">
+                <div class="check-icon"><i data-lucide="circle-dashed"></i></div>
+                <div class="check-text">
+                  <strong>No Repetitive Characters</strong>
+                  <span>Free of consecutive duplicates or repeated chunks ('aaa', 'abcabc')</span>
+                </div>
+                <span class="check-status-badge">Pending</span>
+              </li>
+
+              <li class="check-item pending" id="chk-not-common">
+                <div class="check-icon"><i data-lucide="circle-dashed"></i></div>
+                <div class="check-text">
+                  <strong>Not in Known Breach Databases</strong>
+                  <span>Zero matches in top breached password lists & dictionary words</span>
+                </div>
+                <span class="check-status-badge">Pending</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right Column: Threat Modeling & Smart Recommendations -->
+          <div class="analysis-right-col">
+            <!-- Threat Modeling Card -->
+            <div class="card glass-card threat-model-card">
+              <div class="card-header-styled">
+                <div class="header-icon text-cyan"><i data-lucide="crosshair"></i></div>
+                <div>
+                  <h3 class="card-title">Estimated Time to Crack</h3>
+                  <p class="card-subtitle">Calculated across 3 realistic threat scenarios</p>
+                </div>
+              </div>
+
+              <div class="threat-scenarios-list">
+                <div class="scenario-box">
+                  <div class="scenario-header">
+                    <span class="scenario-badge fast-offline">High-Speed GPU Cluster</span>
+                    <span class="scenario-speed">100 Billion Hashes/sec</span>
+                  </div>
+                  <div class="scenario-time" id="timeFastOffline">Instantly</div>
+                  <div class="scenario-context">
+                    <i data-lucide="info"></i> Assumes an offline data leak where an attacker dumps fast unsalted hashes (NTLM, MD5, SHA-1) and runs an 8x GPU cracking rig.
+                  </div>
+                </div>
+
+                <div class="scenario-box">
+                  <div class="scenario-header">
+                    <span class="scenario-badge slow-offline">Modern Key Derivation (KDF)</span>
+                    <span class="scenario-speed">10,000 Hashes/sec</span>
+                  </div>
+                  <div class="scenario-time" id="timeSlowOffline">Instantly</div>
+                  <div class="scenario-context">
+                    <i data-lucide="info"></i> Assumes an offline leak protected with modern memory-hard password hashing algorithms (Argon2id, bcrypt cost 12, scrypt).
+                  </div>
+                </div>
+
+                <div class="scenario-box">
+                  <div class="scenario-header">
+                    <span class="scenario-badge online-throttled">Online Web Login (Throttled)</span>
+                    <span class="scenario-speed">10 Guesses/sec</span>
+                  </div>
+                  <div class="scenario-time" id="timeOnline">Instantly</div>
+                  <div class="scenario-context">
+                    <i data-lucide="info"></i> Assumes an attacker attempting to guess credentials directly through a live web login portal enforced with rate limiting and CAPTCHAs.
+                  </div>
+                </div>
+              </div>
+
+              <div class="threat-disclaimer">
+                <i data-lucide="alert-triangle"></i>
+                <span><strong>Security Note:</strong> Crack times are mathematical estimations based on brute-force combinatorics ($S = 2^{\text{entropy}}$). Targeted spear phishing, malware, or server compromise can bypass passwords regardless of strength.</span>
+              </div>
+            </div>
+
+            <!-- Dynamic Improvement Suggestions Card -->
+            <div class="card glass-card suggestions-card">
+              <div class="card-header-styled">
+                <div class="header-icon text-green"><i data-lucide="lightbulb"></i></div>
+                <div>
+                  <h3 class="card-title">Recommendations & Actionable Fixes</h3>
+                  <p class="card-subtitle">Automated suggestions to harden your password</p>
+                </div>
+              </div>
+
+              <ul class="suggestions-list" id="suggestionsList">
+                <li class="suggestion-item info">
+                  <i data-lucide="shield-alert"></i>
+                  <span>Enter a password above to view personalized hardening tips.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Secure Password Generator -->
+    <section class="section generator-section" id="generator">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag"><i data-lucide="sparkles"></i> Cryptographic Forge</div>
+          <h2 class="section-title">Cryptographically Secure Password Generator</h2>
+          <p class="section-desc">Generate truly unpredictable passwords using the browser's hardware-backed Web Crypto API (<code class="code-badge">crypto.getRandomValues</code>) with guaranteed character distribution.</p>
+        </div>
+
+        <div class="card glass-card generator-card">
+          <!-- Generator Mode Selector Tabs -->
+          <div class="gen-mode-tabs" role="tablist">
+            <button type="button" class="mode-tab active" data-mode="random" role="tab" aria-selected="true">
+              <i data-lucide="key"></i> Random Alphanumeric
+            </button>
+            <button type="button" class="mode-tab" data-mode="passphrase" role="tab" aria-selected="false">
+              <i data-lucide="book-open"></i> Memorable Passphrase
+            </button>
+            <button type="button" class="mode-tab" data-mode="pin" role="tab" aria-selected="false">
+              <i data-lucide="hash"></i> Secure PIN
+            </button>
+          </div>
+
+          <!-- Password Output Display -->
+          <div class="generated-output-box">
+            <div class="output-inner">
+              <div class="generated-password-display" id="generatedPasswordDisplay" tabindex="0" title="Click to copy">
+                <span class="placeholder-gen">Generating secure token...</span>
+              </div>
+              <div class="output-actions">
+                <button type="button" id="regenerateBtn" class="btn-icon-square" title="Regenerate password (Space or R)" aria-label="Regenerate password">
+                  <i data-lucide="refresh-cw" id="refreshIcon"></i>
+                </button>
+                <button type="button" id="copyGeneratedBtn" class="btn btn-primary" title="Copy to clipboard">
+                  <i data-lucide="copy"></i> Copy Password
+                </button>
+                <button type="button" id="sendToAnalyzerBtn" class="btn btn-secondary" title="Send generated password to analyzer">
+                  <i data-lucide="arrow-up-right"></i> Test in Analyzer
+                </button>
+              </div>
+            </div>
+
+            <!-- Generated Password Quick Stats -->
+            <div class="gen-stats-bar">
+              <div class="gen-stat-item">
+                <span class="label">Strength:</span>
+                <span id="genStrengthBadge" class="badge-pill level-very-strong">Very Strong</span>
+              </div>
+              <div class="gen-stat-item">
+                <span class="label">Estimated Entropy:</span>
+                <span id="genEntropyValue" class="value text-cyan">104.8 bits</span>
+              </div>
+              <div class="gen-stat-item">
+                <span class="label">Source:</span>
+                <span class="value text-green"><i data-lucide="shield-check" class="mini-icon"></i> Web Crypto CSPRNG</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Generator Controls (Random Mode) -->
+          <div class="gen-controls-wrapper" id="randomControls">
+            <!-- Length Slider -->
+            <div class="slider-control-group">
+              <div class="slider-header">
+                <label for="lengthSlider" class="slider-label">Password Length:</label>
+                <div class="length-display-pill">
+                  <span id="lengthValueDisplay">16</span> characters
+                </div>
+              </div>
+
+              <div class="slider-track-wrap">
+                <input 
+                  type="range" 
+                  id="lengthSlider" 
+                  min="8" 
+                  max="64" 
+                  value="16" 
+                  class="cyber-slider"
+                  aria-label="Password length slider"
+                >
+                <div class="slider-ticks">
+                  <span>8</span>
+                  <span>16</span>
+                  <span>24</span>
+                  <span>32</span>
+                  <span>48</span>
+                  <span>64</span>
+                </div>
+              </div>
+
+              <!-- Quick Presets -->
+              <div class="presets-row">
+                <span class="preset-label">Quick Presets:</span>
+                <button type="button" class="preset-btn" data-length="12">12 chars</button>
+                <button type="button" class="preset-btn active" data-length="16">16 chars (Rec.)</button>
+                <button type="button" class="preset-btn" data-length="20">20 chars</button>
+                <button type="button" class="preset-btn" data-length="24">24 chars</button>
+                <button type="button" class="preset-btn" data-length="32">32 chars</button>
+                <button type="button" class="preset-btn" data-length="64">64 (Max)</button>
+              </div>
+            </div>
+
+            <!-- Options Checkboxes Grid -->
+            <div class="options-grid">
+              <label class="custom-checkbox">
+                <input type="checkbox" id="optUppercase" checked>
+                <span class="checkbox-box"><i data-lucide="check"></i></span>
+                <div class="checkbox-text">
+                  <span class="opt-name">Uppercase Letters (A-Z)</span>
+                  <span class="opt-sample">ABCDEF...</span>
+                </div>
+              </label>
+
+              <label class="custom-checkbox">
+                <input type="checkbox" id="optLowercase" checked>
+                <span class="checkbox-box"><i data-lucide="check"></i></span>
+                <div class="checkbox-text">
+                  <span class="opt-name">Lowercase Letters (a-z)</span>
+                  <span class="opt-sample">abcdef...</span>
+                </div>
+              </label>
+
+              <label class="custom-checkbox">
+                <input type="checkbox" id="optNumbers" checked>
+                <span class="checkbox-box"><i data-lucide="check"></i></span>
+                <div class="checkbox-text">
+                  <span class="opt-name">Include Numbers (0-9)</span>
+                  <span class="opt-sample">012345...</span>
+                </div>
+              </label>
+
+              <label class="custom-checkbox">
+                <input type="checkbox" id="optSymbols" checked>
+                <span class="checkbox-box"><i data-lucide="check"></i></span>
+                <div class="checkbox-text">
+                  <span class="opt-name">Special Symbols (!@#$%)</span>
+                  <span class="opt-sample">!@#$%^&*()_+-=[]</span>
+                </div>
+              </label>
+
+              <label class="custom-checkbox full-width">
+                <input type="checkbox" id="optExcludeAmbiguous">
+                <span class="checkbox-box"><i data-lucide="check"></i></span>
+                <div class="checkbox-text">
+                  <span class="opt-name">Exclude Confusing & Ambiguous Characters</span>
+                  <span class="opt-sample">Omits visually identical glyphs: <code>0</code>, <code>O</code>, <code>o</code>, <code>1</code>, <code>l</code>, <code>I</code>, <code>|</code></span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Generator Controls (Passphrase Mode) -->
+          <div class="gen-controls-wrapper hidden" id="passphraseControls">
+            <div class="slider-control-group">
+              <div class="slider-header">
+                <label for="wordsSlider" class="slider-label">Word Count:</label>
+                <div class="length-display-pill">
+                  <span id="wordsValueDisplay">4</span> words
+                </div>
+              </div>
+              <div class="slider-track-wrap">
+                <input type="range" id="wordsSlider" min="3" max="8" value="4" class="cyber-slider">
+              </div>
+            </div>
+
+            <div class="options-grid">
+              <label class="custom-checkbox">
+                <input type="checkbox" id="optIncludeNumberInPassphrase" checked>
+                <span class="checkbox-box"><i data-lucide="check"></i></span>
+                <div class="checkbox-text">
+                  <span class="opt-name">Append Random Number</span>
+                  <span class="opt-sample">e.g., radiant-comet-valley-beacon<strong>42</strong></span>
+                </div>
+              </label>
+
+              <div class="separator-field">
+                <label for="passphraseSeparator" class="input-label-sm">Word Separator:</label>
+                <select id="passphraseSeparator" class="cyber-select">
+                  <option value="-" selected>Hyphen (-)</option>
+                  <option value=".">Period (.)</option>
+                  <option value="_">Underscore (_)</option>
+                  <option value=" ">Space ( )</option>
+                  <option value="#">Hash (#)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Generator Controls (PIN Mode) -->
+          <div class="gen-controls-wrapper hidden" id="pinControls">
+            <div class="slider-control-group">
+              <div class="slider-header">
+                <label for="pinSlider" class="slider-label">PIN Length (Digits):</label>
+                <div class="length-display-pill">
+                  <span id="pinValueDisplay">6</span> digits
+                </div>
+              </div>
+              <div class="slider-track-wrap">
+                <input type="range" id="pinSlider" min="4" max="12" value="6" class="cyber-slider">
+              </div>
+            </div>
+          </div>
+
+          <!-- Generator Footer Trigger -->
+          <div class="generator-footer-bar">
+            <button type="button" id="mainGenerateBtn" class="btn btn-primary btn-lg btn-glow">
+              <i data-lucide="refresh-cw"></i> Generate New Password
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Password Security Best Practices & Tips -->
+    <section class="section tips-section" id="security-tips">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag"><i data-lucide="shield-alert"></i> Cyber Defense</div>
+          <h2 class="section-title">Essential Password Security Best Practices</h2>
+          <p class="section-desc">Over 80% of data breaches involve stolen or weak credentials. Follow these guidelines recommended by NIST and leading cybersecurity organizations.</p>
+        </div>
+
+        <div class="tips-grid">
+          <article class="card glass-card tip-card">
+            <div class="tip-icon-box text-cyan"><i data-lucide="maximize-2"></i></div>
+            <h3 class="tip-title">Length Trumps Complexity</h3>
+            <p class="tip-text">A 16-character passphrase composed of simple words is mathematically harder to crack than a short, complex 8-character password. Aim for at least 12–16 characters on all accounts.</p>
+            <div class="tip-footer-badge">NIST SP 800-63B</div>
+          </article>
+
+          <article class="card glass-card tip-card">
+            <div class="tip-icon-box text-purple"><i data-lucide="copy-slash"></i></div>
+            <h3 class="tip-title">Never Reuse Passwords</h3>
+            <p class="tip-text">When one service suffers a credential leak, automated bots test those exact email and password combinations across thousands of other sites (credential stuffing). Keep every account unique.</p>
+            <div class="tip-footer-badge">Anti-Stuffing Defense</div>
+          </article>
+
+          <article class="card glass-card tip-card">
+            <div class="tip-icon-box text-green"><i data-lucide="user-x"></i></div>
+            <h3 class="tip-title">Eliminate Personal Details</h3>
+            <p class="tip-text">Avoid family names, pet names, birthdays, anniversaries, or sports teams. Attackers build custom dictionary profiling lists from your social media before starting a brute-force attack.</p>
+            <div class="tip-footer-badge">OSINT Resistance</div>
+          </article>
+
+          <article class="card glass-card tip-card">
+            <div class="tip-icon-box text-rose"><i data-lucide="book-marked"></i></div>
+            <h3 class="tip-title">Avoid Dictionary Substitutions</h3>
+            <p class="tip-text">Replacing <code>E</code> with <code>3</code> or <code>A</code> with <code>@</code> (like <code>P@ssw0rd1!</code>) offers zero security against hashcat or John the Ripper, whose mutation rules test these in milliseconds.</p>
+            <div class="tip-footer-badge">Rule-Based Attack Proof</div>
+          </article>
+
+          <article class="card glass-card tip-card">
+            <div class="tip-icon-box text-cyan"><i data-lucide="vault"></i></div>
+            <h3 class="tip-title">Deploy a Password Manager</h3>
+            <p class="tip-text">Humans are incapable of memorizing 100+ unique 20-character cryptographically random passwords. Use a reputable zero-knowledge password manager (e.g., Bitwarden, 1Password, KeePassXC).</p>
+            <div class="tip-footer-badge">Recommended Tool</div>
+          </article>
+
+          <article class="card glass-card tip-card">
+            <div class="tip-icon-box text-green"><i data-lucide="smartphone"></i></div>
+            <h3 class="tip-title">Enforce Two-Factor Auth (2FA)</h3>
+            <p class="tip-text">Always enable multi-factor authentication. Prefer authenticator apps (TOTP) or hardware security keys (FIDO2 / YubiKey) over SMS 2FA, which remains vulnerable to SIM-swapping attacks.</p>
+            <div class="tip-footer-badge">MFA / FIDO2</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Technical Glossary & Knowledge Base -->
+    <section class="section glossary-section" id="glossary">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag"><i data-lucide="file-question"></i> Cybersecurity Terminology</div>
+          <h2 class="section-title">Understanding Password Cryptography</h2>
+          <p class="section-desc">Key technical concepts behind password strength metrics and defensive computing.</p>
+        </div>
+
+        <div class="glossary-grid">
+          <div class="card glass-card glossary-item">
+            <h4><i data-lucide="cpu" class="text-cyan"></i> Password Entropy</h4>
+            <p>Entropy measures the unpredictability of a password in bits (\(E = L \log_2 R\)). An 80-bit entropy password requires approximately \(2^{79}\) guesses on average to brute force, making it computationally infeasible.</p>
+          </div>
+
+          <div class="card glass-card glossary-item">
+            <h4><i data-lucide="shield" class="text-green"></i> Web Crypto CSPRNG</h4>
+            <p>Cryptographically Secure Pseudorandom Number Generators leverage physical hardware entropy sources (system interrupts, CPU thermal noise) rather than deterministic algorithms like <code>Math.random()</code>.</p>
+          </div>
+
+          <div class="card glass-card glossary-item">
+            <h4><i data-lucide="database" class="text-purple"></i> Credential Stuffing</h4>
+            <p>An automated cyberattack where malicious bots attempt millions of leaked username and password pairs obtained from previous breaches against target web portals.</p>
+          </div>
+
+          <div class="card glass-card glossary-item">
+            <h4><i data-lucide="hash" class="text-rose"></i> Key Derivation Function (KDF)</h4>
+            <p>Algorithms like Argon2id, bcrypt, and PBKDF2 intentionally require intensive CPU time and memory to calculate each hash, rendering multi-GPU offline cracking rigs exponentially slower.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Privacy & Architecture Guarantee -->
+    <section class="section privacy-section" id="privacy">
+      <div class="container">
+        <div class="card glass-card privacy-card">
+          <div class="privacy-content">
+            <div class="privacy-badge">
+              <i data-lucide="shield-check" class="text-green"></i>
+              <span>Zero-Knowledge Architecture Guarantee</span>
+            </div>
+            <h2 class="privacy-title">Your Passwords Never Leave This Browser</h2>
+            <p class="privacy-text">
+              SecurePass is engineered with a strict <strong>Zero-Transmission Architecture</strong>. Every entropy calculation, dictionary check, pattern recognition pass, and random token generation executes 100% locally inside your browser's sandboxed JavaScript runtime.
+            </p>
+
+            <div class="privacy-checks-row">
+              <div class="privacy-point">
+                <i data-lucide="check-circle" class="text-green"></i>
+                <span>No backend server or database storage</span>
+              </div>
+              <div class="privacy-point">
+                <i data-lucide="check-circle" class="text-green"></i>
+                <span>Zero telemetry, analytics, or tracking beacons</span>
+              </div>
+              <div class="privacy-point">
+                <i data-lucide="check-circle" class="text-green"></i>
+                <span>No network requests made during analysis</span>
+              </div>
+              <div class="privacy-point">
+                <i data-lucide="check-circle" class="text-green"></i>
+                <span>Cryptographically unseeded Web Crypto API</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand-logo">
+            <div class="logo-shield">
+              <i data-lucide="shield-check" class="logo-icon"></i>
+            </div>
+            <span class="brand-name">Secure<span class="accent-text">Pass</span></span>
+          </div>
+          <p class="footer-tagline">
+            Professional client-side password security analysis and cryptographic key generation tool.
+          </p>
+        </div>
+
+        <div class="footer-links-group">
+          <div class="footer-col">
+            <h4>Tools</h4>
+            <ul>
+              <li><a href="#analyzer">Strength Analyzer</a></li>
+              <li><a href="#generator">Secure Generator</a></li>
+              <li><a href="#detailed-analysis">Threat Matrix</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Education</h4>
+            <ul>
+              <li><a href="#security-tips">Best Practices</a></li>
+              <li><a href="#glossary">Cryptography Terms</a></li>
+              <li><a href="#privacy">Privacy Model</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="disclaimer-text">
+          <strong>Security Disclaimer:</strong> Crack-time calculations and threat modeling are mathematical approximations based on current hardware benchmarks ($10^{11}$ hashes/sec). No password can guarantee protection if the host operating system, web browser, or remote authentication server is compromised.
+        </p>
+        <p class="copyright-text">
+          &copy; <span id="currentYear">2026</span> SecurePass Security Tools. Built with HTML5, CSS3, & Web Crypto API.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts -->
+  <script src="js/common-passwords.js"></script>
+  <script src="js/analyzer.js"></script>
+  <script src="js/generator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
